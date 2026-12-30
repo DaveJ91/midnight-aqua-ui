@@ -1,0 +1,47 @@
+{
+  "name": "midnight-aqua-ui",
+  "version": "1.0.0",
+  "description": "MidnightAquaUI — Visual-first Google Material Design 3, Agentic AI, EdTech & Gamification component library built on the V02 Midnight Navy + Electric Aqua palette and C05 flat tonal slabs.",
+  "type": "module",
+  "main": "./dist/midnight-aqua-ui.js",
+  "style": "./dist/midnight-aqua-ui.min.css",
+  "exports": {
+    ".": "./dist/midnight-aqua-ui.js",
+    "./css": "./dist/midnight-aqua-ui.css",
+    "./min.css": "./dist/midnight-aqua-ui.min.css",
+    "./tokens.css": "./tokens/tokens.css",
+    "./tokens.json": "./tokens/tokens.json",
+    "./tailwind": "./dist/tailwind.preset.js",
+    "./react": "./react/index.tsx"
+  },
+  "files": [
+    "dist",
+    "tokens",
+    "react",
+    "docs",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "preview": "npx --yes serve docs"
+  },
+  "keywords": [
+    "material-3",
+    "design-system",
+    "component-library",
+    "agentic-ui",
+    "edtech",
+    "tailwind",
+    "react",
+    "visual-first",
+    "midnight-aqua-ui"
+  ],
+  "author": "David O'Meara",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/DaveJ91/midnight-aqua-ui.git"
+  },
+  "homepage": "https://davej91.github.io/midnight-aqua-ui/"
+}
