@@ -164,6 +164,15 @@
     .m3-drawer-panel { transform: translateX(100%); transition: transform 300ms var(--ease-emphasized-decel); }
     .m3-modal-backdrop.open .m3-drawer-panel { transform: translateX(0); }
     .voice-bar { transition: height 140ms ease; }
+    .synth-text { background: linear-gradient(95deg, #34d5d0 12%, #ff7eb6 92%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .synth-bar { background: linear-gradient(90deg, #34d5d0 0%, #ff7eb6 100%); }
+    .synth-border-navy { background: linear-gradient(#0f172a, #0f172a) padding-box, linear-gradient(120deg, #34d5d0, #ff7eb6) border-box; border: 1.5px solid transparent; }
+    .synth-horizon-grid {
+      background-image:
+        linear-gradient(to right, rgba(52, 213, 208, 0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 126, 182, 0.055) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
 
     @media (prefers-reduced-motion: reduce) {
       .anim-float, .anim-float-delay, .anim-dash, .anim-pulse-ring, .anim-indeterminate, .anim-spin, .anim-caret, .anim-dot-1, .anim-dot-2, .anim-dot-3, .anim-wave-1, .anim-wave-2, .anim-wave-3, .anim-wave-4, .skeleton-shimmer, .toast-item { animation: none !important; }
@@ -172,6 +181,25 @@
   </style>
 </head>
 <body class="min-h-screen flex bg-[#f8fafc] text-[#0f172a]">
+  <!-- Shared Synthwave Aqua -> Rose SVG Gradient Definitions -->
+  <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden;">
+    <defs>
+      <linearGradient id="maSynthGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#34d5d0"/>
+        <stop offset="100%" stop-color="#ff7eb6"/>
+      </linearGradient>
+      <linearGradient id="maSynthGradV" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#34d5d0"/>
+        <stop offset="55%" stop-color="#7cd4df"/>
+        <stop offset="100%" stop-color="#ff7eb6"/>
+      </linearGradient>
+      <linearGradient id="maSynthGradDeep" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#155e75"/>
+        <stop offset="48%" stop-color="#34d5d0"/>
+        <stop offset="100%" stop-color="#ff7eb6"/>
+      </linearGradient>
+    </defs>
+  </svg>
 
   <!-- ==================== M3 NAVIGATION RAIL / DRAWER ==================== -->
   <aside id="navRail" class="nav-shell hidden md:flex flex-col shrink-0 bg-[#f1f5f9] hairline-r sticky top-0 h-screen py-3 px-2 select-none z-20 overflow-y-auto">
@@ -249,12 +277,17 @@
 
     <!-- V02 MIDNIGHT NAVY PILL TOP APP BAR -->
     <header class="sticky top-0 z-30 bg-[#f8fafc]/90 backdrop-blur-md px-4 sm:px-6 lg:px-8 py-3">
-      <div class="max-w-[1220px] mx-auto bg-[#0f172a] text-[#f8fafc] rounded-full px-4 sm:px-5 py-2 flex items-center justify-between gap-3">
+      <div class="max-w-[1220px] mx-auto bg-[#0f172a] text-[#f8fafc] rounded-full px-4 sm:px-5 py-2 flex items-center justify-between gap-3 relative overflow-hidden">
+        <div class="h-[2px] synth-bar absolute bottom-0 left-8 right-8 opacity-85 pointer-events-none"></div>
         <div class="flex items-center gap-2 min-w-0">
-          <span class="w-2.5 h-2.5 rounded-full bg-[#34d5d0] shrink-0"></span>
+          <!-- MidnightAquaUI Split-Horizon Synth Sun Mark -->
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" class="shrink-0" aria-hidden="true">
+            <mask id="sunSlice"><rect width="24" height="24" fill="white"/><rect x="0" y="13.5" width="24" height="1.6" fill="black"/><rect x="0" y="17.2" width="24" height="1.8" fill="black"/></mask>
+            <circle cx="12" cy="12" r="9.5" fill="url(#maSynthGradV)" mask="url(#sunSlice)"/>
+          </svg>
           <span class="font-display font-semibold text-sm text-white truncate">MidnightAquaUI</span>
           <span class="hidden sm:inline text-white/30">·</span>
-          <span class="hidden sm:inline font-display font-medium text-sm text-[#34d5d0] truncate">Material 3 &amp; Agentic Kit</span>
+          <span class="hidden sm:inline font-display font-medium text-sm synth-text truncate">Material 3 &amp; Agentic Kit</span>
           <span class="ml-1 px-2.5 py-0.5 rounded-full bg-[#ff7eb6] text-[#0f172a] text-xs font-medium shrink-0">25 sections</span>
         </div>
 
@@ -327,14 +360,15 @@
       <!-- ==================== HERO: V02 NAVY HERO SPLIT ==================== -->
       <section id="sec-overview" class="scroll-mt-24 pt-2">
         <div class="grid grid-cols-1 lg:grid-cols-2 rounded-[6px] overflow-hidden">
-          <div class="bg-[#0f172a] text-white p-7 sm:p-9 flex flex-col justify-between gap-6">
-            <div class="space-y-3.5">
+          <div class="bg-[#0f172a] synth-horizon-grid text-white p-7 sm:p-9 flex flex-col justify-between gap-6 relative overflow-hidden">
+            <div class="h-[2px] synth-bar absolute top-0 left-0 right-0"></div>
+            <div class="space-y-3.5 relative">
               <div class="inline-flex items-center gap-2 text-xs font-medium text-[#34d5d0]">
-                <span class="w-2 h-2 rounded-full bg-[#34d5d0]"></span>
+                <span class="w-2 h-2 rounded-full synth-bar"></span>
                 <span>MidnightAquaUI · Material Design 3 · V02 · C05</span>
               </div>
               <h1 class="font-display font-bold text-3xl sm:text-4xl leading-[1.12] tracking-tight text-white">
-                <span class="text-[#34d5d0]">MidnightAquaUI</span> — visual-first M3, agentic &amp; EdTech kit
+                <span class="synth-text">MidnightAquaUI</span> — visual-first M3, agentic &amp; EdTech kit
               </h1>
               <p class="text-sm text-[#cbd5e1] max-w-md leading-relaxed">
                 100+ live visual-first patterns across 25 sections: Core M3, Agentic UI, EdTech self-quizzes, Gamification, Visual Data Storytelling, and the Innovation Lab (X-Ray lens, time-travel scrubber, blast-radius ripple, what-if simulator &amp; fault-finder).
@@ -387,6 +421,33 @@
           <button onclick="copyHex('#d2f4f2', 'Soft Aqua')" class="c05-slab bg-[#d2f4f2] text-left p-3.5 text-[#0f172a] cursor-pointer flex flex-col justify-between h-[92px]"><span class="text-[11px] font-medium text-[#155e75]">Tonal container</span><div><div class="font-display font-semibold text-sm">Soft Aqua</div><div class="font-mono-m3 text-[11px] text-[#155e75]">#d2f4f2</div></div></button>
           <button onclick="copyHex('#ff7eb6', 'Expressive Rose')" class="c05-slab bg-[#ff7eb6] text-left p-3.5 text-[#0f172a] cursor-pointer flex flex-col justify-between h-[92px]"><span class="text-[11px] font-medium text-[#6b123b]">Tertiary spark</span><div><div class="font-display font-semibold text-sm">Expressive Rose</div><div class="font-mono-m3 text-[11px] text-[#6b123b]">#ff7eb6</div></div></button>
           <button onclick="copyHex('#ffe4ef', 'Soft Blush')" class="c05-slab bg-[#ffe4ef] text-left p-3.5 text-[#6b123b] cursor-pointer flex flex-col justify-between h-[92px]"><span class="text-[11px] font-medium text-[#b82568]">HITL / alert</span><div><div class="font-display font-semibold text-sm">Soft Blush</div><div class="font-mono-m3 text-[11px] text-[#6b123b]">#ffe4ef</div></div></button>
+        </div>
+
+        <!-- Synthwave Aqua -> Rose Blend & Dual-Tone Icon Strip -->
+        <div class="c05-slab c05-navy synth-horizon-grid p-4 flex flex-wrap items-center justify-between gap-4 relative overflow-hidden">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <button onclick="copyText('linear-gradient(120deg, #34d5d0 0%, #ff7eb6 100%)', 'Copied --ma-synth-grad')" class="h-11 w-28 rounded-[6px] synth-bar shrink-0 cursor-pointer" title="Copy Aqua-to-Rose gradient"></button>
+            <div class="min-w-0">
+              <div class="text-xs font-semibold text-white">Synthwave Aqua → Rose blend <span class="font-mono-m3 text-[11px] synth-text ml-1">--ma-synth-grad</span></div>
+              <div class="text-[11px] text-[#94a3b8]">Executive synth accents: chromatic 1.5px hairline borders, horizon bars &amp; blended dual-tone SVG icons.</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <!-- 4 Blended Teal->Pink Icons -->
+            <span class="h-9 w-9 rounded-[8px] bg-[#1e293b] flex items-center justify-center" title="Blended Lock">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="10" rx="2.5" stroke="url(#maSynthGrad)" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" stroke="url(#maSynthGrad)" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16" r="1.4" fill="url(#maSynthGrad)"/></svg>
+            </span>
+            <span class="h-9 w-9 rounded-[8px] bg-[#1e293b] flex items-center justify-center" title="Blended Agent Spark">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2.5C12 7.7 7.7 12 2.5 12C7.7 12 12 16.3 12 21.5C12 16.3 16.3 12 21.5 12C16.3 12 12 7.7 12 2.5Z" fill="url(#maSynthGrad)"/></svg>
+            </span>
+            <span class="h-9 w-9 rounded-[8px] bg-[#1e293b] flex items-center justify-center" title="Blended HITL Shield">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3.5V12c0 4.6-3 7.8-7 9-4-1.2-7-4.4-7-9V6.5L12 3z" stroke="url(#maSynthGrad)" stroke-width="2" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="url(#maSynthGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="h-9 w-9 rounded-[8px] bg-[#1e293b] flex items-center justify-center" title="Blended Telemetry Wave">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 13h4l2.5-6 4 12 2.5-6H21" stroke="url(#maSynthGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <button onclick="copyText('linear-gradient(120deg, #34d5d0 0%, #ff7eb6 100%)', 'Copied --ma-synth-grad')" class="synth-border-navy px-3 py-1.5 rounded-full text-xs font-medium text-white cursor-pointer">Chromatic pill</button>
+          </div>
         </div>
       </section>
 
@@ -537,10 +598,10 @@
                 <circle cx="18" cy="18" r="14" fill="none" stroke="#e2e8f0" stroke-width="3.5"/>
                 <path d="M18 4 A14 14 0 0 1 32 18" fill="none" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round"/>
               </svg>
-              <!-- Aqua Dual Ring -->
+              <!-- Aqua -> Rose Synth Dual Ring -->
               <svg width="34" height="34" viewBox="0 0 36 36" class="anim-spin" style="animation-duration:1.4s;">
-                <circle cx="18" cy="18" r="14" fill="none" stroke="#d2f4f2" stroke-width="3.5"/>
-                <path d="M18 4 A14 14 0 0 1 30 25" fill="none" stroke="#155e75" stroke-width="3.5" stroke-linecap="round"/>
+                <circle cx="18" cy="18" r="14" fill="none" stroke="#e2e8f0" stroke-width="3.5"/>
+                <path d="M18 4 A14 14 0 1 1 6 25" fill="none" stroke="url(#maSynthGrad)" stroke-width="3.5" stroke-linecap="round"/>
               </svg>
               <!-- Agent Audio/Thinking Wave -->
               <div class="flex items-end gap-1 h-7">
@@ -556,7 +617,7 @@
           <!-- 2. Linear & Indeterminate Progress + Stepper -->
           <div class="c05-slab c05-slate p-4 space-y-3">
             <div class="flex justify-between items-center pb-2 hairline-b"><span class="text-xs font-semibold">Progress &amp; stepper</span><button onclick="bumpStepper()" class="text-[11px] font-medium text-[#155e75] hover:underline cursor-pointer">Next step</button></div>
-            <div class="h-1.5 w-full rounded-full bg-[#d2f4f2] overflow-hidden relative"><div class="h-full w-1/2 rounded-full bg-[#155e75] anim-indeterminate"></div></div>
+            <div class="h-1.5 w-full rounded-full bg-[#e2e8f0] overflow-hidden relative"><div class="h-full w-1/2 rounded-full synth-bar anim-indeterminate"></div></div>
             <div id="miniStepper" class="grid grid-cols-4 gap-1 text-center text-[10.5px] pt-1"></div>
           </div>
 
@@ -1034,7 +1095,7 @@
             <div class="flex items-center gap-4">
               <svg viewBox="0 0 120 120" class="w-[96px] h-[96px] shrink-0">
                 <circle cx="60" cy="60" r="46" fill="none" stroke="#1e293b" stroke-width="10"/>
-                <circle id="xpRingArc" cx="60" cy="60" r="46" fill="none" stroke="#34d5d0" stroke-width="10" stroke-linecap="round" transform="rotate(-90 60 60)" class="xp-ring-arc"/>
+                <circle id="xpRingArc" cx="60" cy="60" r="46" fill="none" stroke="url(#maSynthGrad)" stroke-width="10" stroke-linecap="round" transform="rotate(-90 60 60)" class="xp-ring-arc"/>
                 <text id="xpPctText" x="60" y="64" text-anchor="middle" fill="#fff" font-size="18" font-weight="700" font-family="DM Sans, sans-serif">84%</text>
               </svg>
               <div class="space-y-2 flex-1">
@@ -1534,7 +1595,17 @@
             <div class="c05-slab c05-slate p-3.5 flex flex-col items-center text-center gap-1.5"><svg width="34" height="34" viewBox="0 0 36 36" fill="none"><rect x="6" y="8" width="24" height="20" rx="5" stroke="#155e75" stroke-width="1.8"/><path d="M13 18h10" stroke="#34d5d0" stroke-width="2" stroke-linecap="round"/></svg><div class="font-semibold">Empty state</div><div class="text-[11px] text-[#475569]">0 pending items</div></div>
             <div class="c05-slab c05-blush p-3.5 flex flex-col items-center text-center gap-1.5"><svg width="34" height="34" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="12" stroke="#b82568" stroke-width="1.8"/><path d="M18 12v7M18 23h.01" stroke="#b82568" stroke-width="2.2" stroke-linecap="round"/></svg><div class="font-semibold text-[#6b123b]">Schema error</div><button onclick="pushToast('info','Retrying','Re-running validation...')" class="text-[11px] font-medium text-[#b82568] underline cursor-pointer">Retry ↻</button></div>
             <div class="c05-slab c05-white p-3.5 flex flex-col items-center text-center gap-1.5"><svg width="34" height="34" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="10" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="4 4"/><circle cx="18" cy="18" r="3" fill="#34d5d0" class="anim-dot-1"/></svg><div class="font-semibold">Offline sync</div><div class="text-[11px] text-[#475569]">Reconnecting...</div></div>
-            <div class="c05-slab c05-navy p-3.5 flex flex-col items-center text-center gap-1.5"><svg width="34" height="34" viewBox="0 0 36 36" fill="none"><rect x="10" y="16" width="16" height="12" rx="3" stroke="#34d5d0" stroke-width="1.8"/><path d="M13 16v-3a5 5 0 0 1 10 0v3" stroke="#ff7eb6" stroke-width="1.8"/></svg><div class="font-semibold text-white">Restricted</div><div class="text-[11px] text-[#94a3b8]">Partner role only</div></div>
+            <div class="c05-slab c05-navy synth-horizon-grid p-3.5 flex flex-col items-center text-center gap-1.5 relative overflow-hidden">
+              <div class="h-[2px] synth-bar absolute bottom-0 left-4 right-4 opacity-80"></div>
+              <svg width="38" height="38" viewBox="0 0 36 36" fill="none" aria-label="Blended Aqua to Rose restricted lock icon">
+                <rect x="9" y="16" width="18" height="13" rx="3.5" fill="url(#maSynthGrad)" fill-opacity="0.14" stroke="url(#maSynthGrad)" stroke-width="2"/>
+                <path d="M13 16v-3.2a5 5 0 0 1 10 0V16" stroke="url(#maSynthGrad)" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="18" cy="21.5" r="1.6" fill="url(#maSynthGrad)"/>
+                <path d="M18 23v2.4" stroke="url(#maSynthGrad)" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+              <div class="font-semibold text-white">Restricted</div>
+              <div class="text-[11px] text-[#94a3b8]">Partner role only</div>
+            </div>
           </div>
         </div>
       </section>
@@ -1771,7 +1842,7 @@
               <div class="lg:col-span-3 flex justify-center">
                 <svg viewBox="0 0 130 130" class="w-[122px] h-[122px]">
                   <circle cx="65" cy="65" r="50" fill="none" stroke="#eef3f8" stroke-width="12"/>
-                  <circle id="wiGaugeArc" cx="65" cy="65" r="50" fill="none" stroke="#155e75" stroke-width="12" stroke-linecap="round" transform="rotate(-90 65 65)" class="xp-ring-arc"/>
+                  <circle id="wiGaugeArc" cx="65" cy="65" r="50" fill="none" stroke="url(#maSynthGradDeep)" stroke-width="12" stroke-linecap="round" transform="rotate(-90 65 65)" class="xp-ring-arc"/>
                   <text id="wiGaugeVal" x="65" y="63" text-anchor="middle" fill="#0f172a" font-size="16" font-weight="700" font-family="DM Sans, sans-serif">€54.8k</text>
                   <text x="65" y="79" text-anchor="middle" fill="#155e75" font-size="10" font-family="Roboto, sans-serif">Total relief</text>
                 </svg>

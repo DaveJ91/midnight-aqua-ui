@@ -47,4 +47,9 @@
   --ma-ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --ma-ease-emphasized: cubic-bezier(0.05, 0.7, 0.1, 1);
   --ma-ease-exit: cubic-bezier(0.3, 0, 0.8, 0.15);
+
+  /* Synthwave Aqua -> Rose Blend Tokens */
+  --ma-synth-grad: linear-gradient(120deg, #34d5d0 0%, #ff7eb6 100%);
+  --ma-synth-grad-deep: linear-gradient(120deg, #155e75 0%, #34d5d0 48%, #ff7eb6 100%);
+  --ma-synth-horizon: linear-gradient(90deg, #34d5d0 0%, #ff7eb6 100%);
 }

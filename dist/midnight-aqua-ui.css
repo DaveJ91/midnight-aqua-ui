@@ -37,6 +37,29 @@
   --ma-radius-pill: 9999px;
   --ma-ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --ma-ease-emphasized: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --ma-synth-grad: linear-gradient(120deg, #34d5d0 0%, #ff7eb6 100%);
+  --ma-synth-horizon: linear-gradient(90deg, #34d5d0 0%, #ff7eb6 100%);
+}
+
+/* Synthwave Executive Accents (Refined Aqua -> Rose Blends) */
+.ma-synth-text {
+  background: var(--ma-synth-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.ma-synth-bar {
+  background: var(--ma-synth-horizon);
+}
+.ma-synth-border {
+  background: linear-gradient(var(--ma-navy), var(--ma-navy)) padding-box, var(--ma-synth-grad) border-box;
+  border: 1.5px solid transparent;
+}
+.ma-synth-grid {
+  background-image:
+    linear-gradient(to right, rgba(52, 213, 208, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 126, 182, 0.05) 1px, transparent 1px);
+  background-size: 28px 28px;
 }
 
 .ma-root {
